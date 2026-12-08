@@ -352,8 +352,10 @@
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);});
 
-  // Interactive map (Leaflet + OpenStreetMap tiles)
-  (function(){
+  // Interactive map (Leaflet + OpenStreetMap tiles).
+  // Leaflet is loaded with `defer`, so wait for DOMContentLoaded (fires after
+  // deferred scripts run) before initializing — otherwise L isn't defined yet.
+  function initHavenMap(){
     var el=document.getElementById('havenMap');
     if(!el||typeof L==='undefined')return;
     var lat=32.8248182, lng=-97.1334248;
@@ -366,7 +368,8 @@
       .bindPopup('<b>Haven Fellowship Church</b><br>920 Central Dr, Bedford, TX 76022')
       .openPopup();
     setTimeout(function(){map.invalidateSize();},200);
-  })();
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initHavenMap);}else{initHavenMap();}
 </script>
 </body>
 </html>
