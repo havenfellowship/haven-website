@@ -57,13 +57,13 @@
 
   /* ---------- Hero ---------- */
   .hero{background:var(--blue);color:#fff;padding:clamp(30px,5vw,54px) 0 clamp(54px,8vw,96px)}
-  .hero-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,60px);align-items:stretch}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,60px);align-items:center}
   .hero .live-link{display:inline-flex;align-items:center;gap:9px;color:#fff;font-weight:600;letter-spacing:1.5px;font-size:.95rem;text-transform:uppercase;border-bottom:2px solid rgba(255,255,255,.75);padding-bottom:4px;margin-bottom:26px}
   .hero .live-link:hover{border-color:#fff}
   .hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:600;line-height:1.12;margin:0}
   .hero h1 em{font-style:normal;color:#20305a}
-  .hero-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:clamp(320px,36vw,470px)}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .hero-photo img{width:100%;height:auto;display:block}
 
   /* ---------- About ---------- */
   .about{background:var(--sand)}
@@ -93,9 +93,12 @@
   .grid a.tall{grid-row:span 2;aspect-ratio:auto}
 
   /* ---------- Visit ---------- */
-  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:stretch}
-  .visit-info{color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(28px,4vw,44px);
-    background:linear-gradient(rgba(16,22,40,.62),rgba(16,22,40,.80)),url("img/church-interior.webp") center/cover no-repeat}
+  /* Dark worship-photo background spans the whole Visit section (like the original) */
+  #visit{color:#fff;background:linear-gradient(rgba(14,19,36,.74),rgba(14,19,36,.84)),url("img/church-interior.webp") center/cover no-repeat;background-color:#12182a}
+  #visit h2{color:#fff}
+  #visit .wrap>p{color:rgba(255,255,255,.9)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center}
+  .visit-info{color:#fff}
   .visit-info .time{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)}
   .visit-info .time b{font-size:1.25rem;color:#fff;min-width:92px}
   .visit-info .addr{margin-top:22px;font-size:1.05rem}
