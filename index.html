@@ -122,21 +122,17 @@
   #give::after{content:"";position:absolute;right:4%;top:-14%;width:300px;height:300px;border:1.5px solid rgba(173,117,97,.16);border-radius:50%;pointer-events:none}
   #give .wrap{position:relative;z-index:1}
   .give-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,6vw,80px);align-items:center}
-  #give .offer{display:block;font-family:"Adventures","Segoe Script",cursive;color:#cf9d86;font-size:clamp(2.4rem,4.6vw,3.4rem);font-weight:400;line-height:.9;margin-bottom:6px}
-  #give h2{color:#fff;font-size:clamp(2rem,4.4vw,3.2rem)}
-  #give h2 .vn{display:block;font-weight:400;color:#cf9d86;font-size:.5em;margin-top:12px;letter-spacing:.01em}
+  #give .give-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:clamp(10px,2vw,20px);margin:0 0 .35em}
+  #give .offer{font-family:"Adventures","Segoe Script",cursive;color:#cf9d86;font-size:clamp(2.4rem,4.6vw,3.4rem);font-weight:400;line-height:.9}
+  #give .give-head .vn{font-family:"Lexend",sans-serif;font-weight:400;color:#cf9d86;font-size:clamp(1.15rem,2.2vw,1.7rem);letter-spacing:.01em}
   #give p{color:rgba(255,255,255,.82);font-weight:300;max-width:50ch;margin-bottom:26px}
   .give-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .btn-zelle{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);padding:13px 24px;border-radius:999px;font-weight:600;box-shadow:0 12px 28px -12px rgba(0,0,0,.6);transition:transform .2s,background .2s}
   .btn-zelle:hover{background:#f1f3f8;transform:translateY(-2px)}
   .give-mail{font-size:.92rem;color:rgba(255,255,255,.72);margin-top:20px}
   .give-mail b{color:#cf9d86;font-weight:500}
-  .give-check{margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
-  .give-check .lbl{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:#cf9d86;font-weight:600;margin-bottom:8px}
-  .give-check .lbl svg{width:16px;height:16px;fill:#cf9d86}
-  .give-check p{color:rgba(255,255,255,.78);font-weight:300;font-size:.95rem;margin:0;max-width:46ch}
-  .give-check p b{color:#fff;font-weight:600}
-  .give-check .addr{color:#fff;font-weight:500}
+  .give-check{margin-top:12px;font-size:.92rem;color:rgba(255,255,255,.72);font-weight:300;line-height:1.6;max-width:48ch}
+  .give-check b{color:#cf9d86;font-weight:500}
   .qr-card{background:#fff;border-radius:20px;padding:22px 22px 20px;max-width:330px;margin:0 0 0 auto;box-shadow:0 30px 70px -28px rgba(0,0,0,.65)}
   .qr-card img{width:100%;height:auto;display:block;border-radius:10px}
   .qr-card .cap{text-align:center;color:var(--ink);font-weight:600;font-size:.98rem;margin-top:16px}
@@ -326,8 +322,7 @@
 <section class="section" id="give">
   <div class="wrap give-grid">
     <div>
-      <span class="offer">Offering</span>
-      <h2>Partner with us in generosity.<span class="vn">Dâng Hiến</span></h2>
+      <h2 class="give-head"><span class="offer">Offering</span><span class="vn">Dâng Hiến</span></h2>
       <p>Your tithes and offerings sustain the ministry and mission of Haven. Give securely through <b>Zelle</b> — scan the code, or send directly to our treasury. Thank you for your faithful generosity.</p>
       <div class="give-actions">
         <a class="btn-zelle" href="https://enroll.zellepay.com/qr-codes/?data=eyJuYW1lIjoiVFJJTklUWSBCQVBUSVNUIENIVVJDSCBPRiBCRURGT1JELCBJTkMuIiwidG9rZW4iOiJ0cmVhc3VyeUBoYXZlbmZlbGxvd3NoaXAuY2h1cmNoIiwiYWN0aW9uIjoicGF5bWVudCJ9" target="_blank" rel="noopener">
@@ -336,11 +331,7 @@
         </a>
       </div>
       <div class="give-mail">Zelle recipient: <b>treasury@havenfellowship.church</b></div>
-      <div class="give-check">
-        <span class="lbl"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.7-8 5-8-5V6l8 5 8-5v2.7z"/></svg>Prefer to give by check?</span>
-        <p>Make checks payable to <b>Haven Fellowship Church</b> and mail to:<br>
-        <span class="addr">920 Central Dr, Bedford, TX 76022</span></p>
-      </div>
+      <div class="give-check">Prefer to give by check? Make checks payable to <b>Haven Fellowship Church</b> and mail to <b>920 Central Dr, Bedford, TX 76022</b>.</div>
     </div>
     <div>
       <div class="qr-card">
