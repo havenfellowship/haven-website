@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven Fellowship Church | Hội Thánh Haven — Bedford, TX</title>
+<meta name="description" content="Haven Fellowship Church (Hội Thánh Haven) is a bilingual English–Vietnamese church in Bedford, TX. Our mission is to love, live, and lead like Jesus. Join us Sundays at 10 AM.">
+<meta property="og:title" content="Haven Fellowship Church | Hội Thánh Haven">
+<meta property="og:description" content="A bilingual (English & Vietnamese) church in Bedford, TX. Join us Sundays at 10 AM.">
+<meta property="og:image" content="img/hero-group.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<style>
+  :root{
+    --blue:#8da4c9;        /* brand periwinkle */
+    --blue-d:#6e86b4;      /* deeper hover */
+    --blue-dd:#56688f;
+    --ink:#4a4c4f;         /* body text */
+    --ink-soft:#6b6e72;
+    --sand:#ededE8;        /* light section bg */
+    --sand-2:#f5f5f1;
+    --white:#fff;
+    --maxw:1180px;
+    --radius:16px;
+    --shadow:0 10px 34px rgba(60,74,104,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;font-family:"Lexend",system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--white);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:600;line-height:1.1;color:var(--ink);margin:0 0 .4em}
+  h2{font-size:clamp(2rem,5vw,3.25rem)}
+  h3{font-size:1.35rem;font-weight:500}
+  p{margin:0 0 1rem}
+  a{color:var(--blue-dd);text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+  .section{padding:clamp(56px,9vw,110px) 0}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:var(--blue);backdrop-filter:saturate(1.1)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px clamp(18px,4vw,40px);max-width:var(--maxw);margin:0 auto}
+  .brand img{height:46px;width:auto}
+  .menu{display:flex;align-items:center;gap:30px}
+  .menu a{color:#fff;font-weight:500;font-size:1.02rem;letter-spacing:.2px;opacity:.95;transition:opacity .15s}
+  .menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+  .menu .btn-live{background:#fff;color:var(--blue-dd);padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+  .menu .btn-live:hover{text-decoration:none;background:#f1f4fa}
+  .dot{width:9px;height:9px;border-radius:50%;background:#e23b3b;box-shadow:0 0 0 0 rgba(226,59,59,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,59,59,.55)}70%{box-shadow:0 0 0 9px rgba(226,59,59,0)}100%{box-shadow:0 0 0 0 rgba(226,59,59,0)}}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:26px;height:2.5px;background:#fff;margin:5px 0;border-radius:2px;transition:.25s}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--blue);color:#fff;padding:clamp(30px,5vw,54px) 0 clamp(54px,8vw,96px)}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,60px);align-items:stretch}
+  .hero .live-link{display:inline-flex;align-items:center;gap:9px;color:#fff;font-weight:600;letter-spacing:1.5px;font-size:.95rem;text-transform:uppercase;border-bottom:2px solid rgba(255,255,255,.75);padding-bottom:4px;margin-bottom:26px}
+  .hero .live-link:hover{border-color:#fff}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:600;line-height:1.12;margin:0}
+  .hero h1 em{font-style:normal;color:#20305a}
+  .hero-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:clamp(320px,36vw,470px)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ---------- About ---------- */
+  .about{background:var(--sand)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .about-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .about-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .bi{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}
+  .bi h3{color:var(--blue-dd);font-weight:600;margin-bottom:.5em}
+  .bi ul{margin:0;padding-left:1.1em}
+  .bi li{margin-bottom:.5em}
+  .lang-tag{display:inline-block;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-d);font-weight:600;margin-bottom:6px}
+
+  /* ---------- Story + Leadership ---------- */
+  .story-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,70px)}
+  .leader{text-align:center}
+  .leader .pic{width:min(330px,80%);aspect-ratio:1;border-radius:50%;object-fit:cover;margin:18px auto 0;box-shadow:var(--shadow);border:6px solid #fff}
+  .leader .name{font-size:1.2rem;color:var(--ink);margin-top:2px}
+  .eyebrow{font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--blue-d);font-weight:600;margin-bottom:10px}
+
+  /* ---------- Gallery ---------- */
+  .gallery{background:var(--sand)}
+  .gal-head{max-width:720px;margin-bottom:34px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .grid a{display:block;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#dfe3ea;cursor:zoom-in}
+  .grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .grid a:hover img{transform:scale(1.07)}
+  .grid a.tall{grid-row:span 2;aspect-ratio:auto}
+
+  /* ---------- Visit ---------- */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:stretch}
+  .visit-info{color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(28px,4vw,44px);
+    background:linear-gradient(rgba(16,22,40,.62),rgba(16,22,40,.80)),url("img/church-interior.webp") center/cover no-repeat}
+  .visit-info .time{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+  .visit-info .time b{font-size:1.25rem;color:#fff;min-width:92px}
+  .visit-info .addr{margin-top:22px;font-size:1.05rem}
+  .pill{display:inline-flex;align-items:center;gap:9px;margin-top:16px;background:var(--blue);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600}
+  .pill:hover{background:var(--blue-d)}
+  .map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:340px;background:#e9edf4}
+  #havenMap{width:100%;height:100%;min-height:340px}
+  .leaflet-container{font:inherit}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--blue-dd);color:#eef1f7;padding:52px 0 30px}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:center}
+  footer img{height:42px}
+  .socials{display:flex;gap:14px}
+  .socials a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .socials a:hover{background:rgba(255,255,255,.28)}
+  .socials svg{width:20px;height:20px;fill:#fff}
+  .foot-meta{width:100%;border-top:1px solid rgba(255,255,255,.18);margin-top:30px;padding-top:20px;font-size:.86rem;color:#cdd6ea;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+  .foot-meta a{color:#fff}
+  .docs{background:var(--sand-2)}
+  .docs-eyebrow{display:inline-flex;align-items:center;gap:13px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-d);font-weight:600}
+  .docs-eyebrow::before{content:"";width:30px;height:1.5px;background:var(--blue-d);opacity:.6}
+  .docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .doc{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e7e4dd;border-radius:14px;padding:22px 24px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+  .doc:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--blue)}
+  .doc .ic{flex:none;width:44px;height:44px;border-radius:11px;background:#eef2f8;display:flex;align-items:center;justify-content:center}
+  .doc .ic svg{width:21px;height:21px;fill:var(--blue-d)}
+  .doc .t{font-weight:600;font-size:1.02rem;line-height:1.3;color:var(--ink)}
+  .doc .t small{display:block;color:var(--ink-soft);font-weight:400;font-size:.84rem;margin-top:3px}
+  .doc .arrow{margin-left:auto;display:flex;color:var(--blue-d);transition:transform .25s}
+  .doc:hover .arrow{transform:translate(3px,-3px)}
+
+  /* ---------- Lightbox ---------- */
+  .lb{position:fixed;inset:0;background:rgba(18,22,34,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .lb .x{top:22px;right:22px;font-size:22px}
+  .lb .prev{left:20px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:20px;top:50%;transform:translateY(-50%)}
+  .lb button:hover{background:rgba(255,255,255,.26)}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:860px){
+    .menu{position:fixed;inset:68px 0 auto 0;background:var(--blue);flex-direction:column;gap:4px;padding:14px 0 22px;transform:translateY(-130%);transition:transform .28s ease;box-shadow:0 14px 24px rgba(0,0,0,.18)}
+    .menu.open{transform:translateY(0)}
+    .menu a{width:100%;text-align:center;padding:12px 0}
+    .menu .btn-live{width:auto;align-self:center;justify-content:center;margin:14px auto 4px;padding:12px 30px}
+    .burger{display:block}
+    .hero-grid,.about-grid,.story-grid,.visit-grid{grid-template-columns:1fr}
+    .hero-photo{order:-1}
+    .bi{gap:16px}
+    .bi h3{font-size:1.1rem}
+    .bi li{font-size:.92rem;line-height:1.45}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .grid a.tall{grid-row:span 1;aspect-ratio:1}
+    .docs-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Haven Fellowship Church home"><img src="img/logo-white.webp" alt="Haven Fellowship Church"></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#story">Our Story</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#documents">Documents</a>
+      <a class="btn-live" href="https://www.youtube.com/@elevatecommunitychurch-hoi1153/streams" target="_blank" rel="noopener"><span class="dot"></span>Watch Live</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <a class="live-link" href="https://www.youtube.com/@elevatecommunitychurch-hoi1153/streams" target="_blank" rel="noopener"><span class="dot"></span>Watch Live</a>
+      <h1>Our mission is to love, live, and lead like <em>Jesus</em>.</h1>
+    </div>
+    <div class="hero-photo"><img src="img/hero-group.webp" alt="The Haven Fellowship Church family gathered together" loading="eager"></div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo"><img src="img/about.webp" alt="Haven Fellowship Church congregation"></div>
+    <div>
+      <h2>About Us</h2>
+      <div class="bi">
+        <div>
+          <span class="lang-tag">English</span>
+          <h3>We are:</h3>
+          <ul>
+            <li>a bilingual church (English and Vietnamese)</li>
+            <li>a community of believers who were once lost and broken</li>
+            <li>striving to be a place of healing for the hurting and sinful</li>
+          </ul>
+        </div>
+        <div>
+          <span class="lang-tag">Tiếng Việt</span>
+          <h3>Chúng tôi là:</h3>
+          <ul>
+            <li>một Hội thánh song ngữ</li>
+            <li>một cộng đồng những người tin Chúa, là những người đã từng lầm lạc và tan vỡ</li>
+            <li>một nơi nỗ lực đem đến sự chữa lành cho những tâm hồn tổn thương và tội lỗi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Our Story + Leadership ===== -->
+<section class="section" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <h2>Our Story</h2>
+      <p>We began as two churches that started worshiping together in May 2024. At that time, Hội Thánh Elevate | Elevate Community Church, was a Vietnamese church that was praying about finding a location that would allow them to better reach the community. Trinity Baptist Church, a congregation with a rich history, had experienced a steady decline over the years and was especially struggling after the COVID pandemic.</p>
+      <p>So when ECC reached out to TBC about renting their space, the idea came up for both congregations to have worship services together. This was doable because ECC was already having bilingual services. And when both congregations began worshiping together each Sunday, everyone felt greatly blessed! The beauty and goodness of the situation eventually led to both churches to officially merge together as a new church in 2025. The church chose a new name, Hội Thánh Haven | Haven Fellowship Church, to represent the church's new vision and direction.</p>
+      <p>We look back and see how God led both churches to join together in worship of Him for His glory. That blessed beginning was the start of God's continual moving and working here at HFC. We know that the Lord has more in store as we worship Him and invite you to join us on this journey!</p>
+    </div>
+    <div class="leader">
+      <div class="eyebrow">Our Team / Leadership</div>
+      <img class="pic" src="img/pastor-dan.webp" alt="Pastor Dan Huynh and family">
+      <h3 class="name">Pastor Dan Huynh</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="section gallery" id="gallery">
+  <div class="wrap">
+    <div class="gal-head">
+      <h2>Gallery</h2>
+      <p><strong>Community</strong> is central to Haven. We gather to worship, to fellowship (of course with FOOD!), to connect in small groups, and larger events. Our ministries create space to build friendships, support one another, build lasting memories, and grow together in our walk with God.</p>
+    </div>
+    <div class="grid" id="grid">
+      <a href="img/g02.webp"><img src="img/g02.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g03.webp"><img src="img/g03.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g04.webp"><img src="img/g04.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g05.webp"><img src="img/g05.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g06.webp"><img src="img/g06.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g07.webp"><img src="img/g07.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g08.webp"><img src="img/g08.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g09.webp"><img src="img/g09.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g10.webp"><img src="img/g10.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g11.webp"><img src="img/g11.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g12.webp"><img src="img/g12.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/g13.webp"><img src="img/g13.webp" alt="Haven community" loading="lazy"></a>
+      <a href="img/church-interior.webp"><img src="img/church-interior.webp" alt="Haven Fellowship Church sanctuary" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Visit ===== -->
+<section class="section" id="visit">
+  <div class="wrap">
+    <h2>Plan Your Visit</h2>
+    <p style="max-width:640px;margin-bottom:34px">Join us to experience our community every Sunday! Whether it's your first time or you're looking for a church home, there's a place for you at Haven.</p>
+    <div class="visit-grid">
+      <div class="visit-info">
+        <div class="time"><b>10:00 AM</b><span>Bilingual worship service (English &amp; Vietnamese)</span></div>
+        <div class="time"><b>11:30 AM</b><span>Small Groups</span></div>
+        <div class="addr">
+          <strong>920 Central Dr, Bedford, TX 76022</strong><br>
+          Located on the southeast corner of Gettysburg Pl and Central Dr.
+        </div>
+        <a class="pill" href="https://maps.app.goo.gl/kVQh9hZr8SQtywhx8" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+          Open in Google Maps
+        </a>
+      </div>
+      <div class="map"><div id="havenMap" role="img" aria-label="Map showing Haven Fellowship Church at 920 Central Dr, Bedford, TX"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Church Documents ===== -->
+<section class="section docs" id="documents">
+  <div class="wrap">
+    <span class="docs-eyebrow">Church Documents</span>
+    <div class="docs-grid">
+      <a class="doc" href="https://drive.google.com/file/d/1E-u1S_AaR2HDBD9PHIdejCyEWlxUlJ44/view?usp=sharing" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6V2zm7 1.5V7h3.5L13 3.5zM8 12h8v1.5H8V12zm0 3.5h8V17H8v-1.5zm0-7h4V10H8V8.5z"/></svg></span>
+        <span class="t">Constitution &amp; Statement of Faith<small>Who we are &amp; what we believe</small></span>
+        <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="doc" href="https://drive.google.com/file/d/18-Ch8AdkodthNchZkrnGScuyzYEmPgPo/view?usp=sharing" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6V2zm7 1.5V7h3.5L13 3.5zM8 12h8v1.5H8V12zm0 3.5h8V17H8v-1.5zm0-7h4V10H8V8.5z"/></svg></span>
+        <span class="t">Bylaws<small>How our church is governed</small></span>
+        <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="doc" href="https://pay.havenfellowship.church" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 4v2h18V9H3zm0 4v4h8v-4H3z"/></svg></span>
+        <span class="t">Payment Request Form<small>Submit a reimbursement or payment</small></span>
+        <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <img src="img/logo-white.webp" alt="Haven Fellowship Church">
+      <div class="socials">
+        <a href="https://www.youtube.com/@elevatecommunitychurch-hoi1153/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.75 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+        <a href="https://www.facebook.com/hoithanhhaven/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.75-1.6 1.5V12h2.7l-.43 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://instagram.com/hoithanhhaven" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.42.37 1.06.42 2.23.06 1.27.07 1.65.07 4.87s0 3.6-.07 4.87c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.17-1.06.37-2.23.42-1.27.06-1.65.07-4.87.07s-3.6 0-4.87-.07c-1.17-.05-1.8-.25-2.23-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.42-.37-1.06-.42-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.87c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.17 1.06-.37 2.23-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52.01-4.76.07-.9.04-1.39.2-1.72.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.33-.28.82-.32 1.72C3.4 8.48 3.4 8.85 3.4 12s0 3.52.06 4.76c.04.9.2 1.39.32 1.72.17.43.37.74.69 1.06.32.32.63.52 1.06.69.33.12.82.28 1.72.32 1.24.06 1.61.07 4.76.07s3.52 0 4.76-.07c.9-.04 1.39-.2 1.72-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.33.28-.82.32-1.72.06-1.24.07-1.61.07-4.76s0-3.52-.07-4.76c-.04-.9-.2-1.39-.32-1.72a2.9 2.9 0 0 0-.69-1.06 2.9 2.9 0 0 0-1.06-.69c-.33-.12-.82-.28-1.72-.32-1.24-.06-1.61-.07-4.76-.07zM12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zm6.1-8.1a1.12 1.12 0 1 1-2.24 0 1.12 1.12 0 0 1 2.24 0z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>920 Central Dr, Bedford, TX 76022 · Sundays 10 AM</span>
+      <span>© <span id="yr"></span> Haven Fellowship Church · Hội Thánh Haven</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Lightbox ===== -->
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="x" id="lbClose" aria-label="Close">✕</button>
+  <button class="prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.classList.remove('open');});
+
+  // Lightbox
+  var links=[].slice.call(document.querySelectorAll('#grid a'));
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), idx=0;
+  function show(i){idx=(i+links.length)%links.length;lbImg.src=links[idx].getAttribute('href');lb.classList.add('open');lb.setAttribute('aria-hidden','false');}
+  links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);});});
+  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbImg.src='';}
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',function(){show(idx-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){show(idx+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);});
+
+  // Interactive map (Leaflet + OpenStreetMap tiles)
+  (function(){
+    var el=document.getElementById('havenMap');
+    if(!el||typeof L==='undefined')return;
+    var lat=32.8248182, lng=-97.1334248;
+    var map=L.map('havenMap',{scrollWheelZoom:false,attributionControl:true}).setView([lat,lng],15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    L.marker([lat,lng]).addTo(map)
+      .bindPopup('<b>Haven Fellowship Church</b><br>920 Central Dr, Bedford, TX 76022')
+      .openPopup();
+    setTimeout(function(){map.invalidateSize();},200);
+  })();
+</script>
+</body>
+</html>
